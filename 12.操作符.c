@@ -1,4 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
 //操作符
 //运算操作符
 // +  -  *  /  %
@@ -46,16 +47,16 @@
 //int main()
 //{
 //	int a = 10;
-//	char b = "song";
+//	char b = 's';
 //	int arr[10] = { 0 };
-//	printf("%d\n", sizeof(int));
-//	printf("%d\n", sizeof(a));
-//	printf("%d\n", sizeof a);//因为sizof是一个操作符不是函数，所以括号可以省略
-//	printf("%d\n", sizeof (char));
-//	printf("%d\n", sizeof (b));
-//	printf("%d\n", sizeof b);
-//	printf("%d\n", sizeof(arr));
-//	printf("%d\n", sizeof(arr) / sizeof(arr[0]));
+//	printf("%zu\n", sizeof(int));
+//	printf("%zu\n", sizeof(a));
+//	printf("%zu\n", sizeof a);//因为sizeof是一个操作符不是函数，所以括号可以省略
+//	printf("%zu\n", sizeof (char));
+//	printf("%zu\n", sizeof (b));
+//	printf("%zu\n", sizeof b);
+//	printf("%zu\n", sizeof(arr));
+//	printf("%zu\n", sizeof(arr) / sizeof(arr[0]));
 //	return 0;
 //}
 
@@ -67,14 +68,16 @@
 //	int b = a++;//后置++，先使用，后++
 //	// b = a ; a = a + 1
 //
-//	int b = ++a;//前置+，先++，后使用
+//	a = 10;
+//	b = ++a;//前置++，先++，后使用
 //	// a = a + 1 ; b = a
-//	
-//	int a = 10;
-//	int b = a--;//后置--，先使用，后--
+//
+//	a = 10;
+//	b = a--;//后置--，先使用，后--
 //	// b = a ; a = a - 1
 //
-//	int b = --a;//后置++，先--，后使用
+//	a = 10;
+//	b = --a;//前置--，先--，后使用
 //	// a = a - 1 ; b = a
 //	return 0;
 //}
@@ -82,10 +85,10 @@
 //(类型)强制转类型
 //int main()
 //{
-//	int a = 3.14;
-//	int a = (int)3.14;
+//	int a = 3.14;//隐式转换，小数部分被截断，a是3
+//	a = (int)3.14;//强制类型转换
 //	//字面浮点数，编译器默认为double类型
-//	printf("%d\n", a)
+//	printf("%d\n", a);
 //	return 0;
 //}
 
@@ -100,7 +103,7 @@
 
 //int main()
 //{
-//	int a, b = 0;
+//	int a = 0, b = 0;
 //	printf("请输入两个非负数(零也包含):");
 //	scanf("%d%d", &a, &b);	
 //	if (a && b)	
@@ -116,7 +119,7 @@
 
 //int main()
 //{
-//	int a, b = 0;
+//	int a = 0, b = 0;
 //	printf("请输入一个负数(零也可以)和一个非负数:");
 //	scanf("%d%d", &a, &b);
 //	if (a || b)
@@ -137,7 +140,7 @@
 
 //int main()
 //{
-//	int a, b, c = 0;
+//	int a = 0, b = 0, c = 0;
 //	printf("请输入两个数比较大小:");
 //	scanf("%d%d", &a, &b);
 //	c = a > b ? a : b;

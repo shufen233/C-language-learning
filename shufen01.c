@@ -6,10 +6,10 @@
 //main函数是程序的入口
 //main函数有且只有一个
 
-#include <stdio.h>//代码必要的头部文件
+#include <stdio.h>//代码必要的头文件
 //std - 标准
 // i - input
-// o - ouyput
+// o - output
 
 //标准的main主函数写法
 //int main()
@@ -24,19 +24,19 @@
 //a, A	  以十六进制形式输出浮点数(C99 新增)。实例 printf("pi=%a\n", 3.14); 输出 pi = 0x1.91eb86p+1。
 //d	      以十进制形式输出带符号整数(正数不输出符号)
 //o	      以八进制形式输出无符号整数(不输出前缀0)
-//x, X	  以十六进制形式输出无符号整数(不输出前缀Ox)
+//x, X	  以十六进制形式输出无符号整数(不输出前缀0x)
 //u	      以十进制形式输出无符号整数
 //f	      以小数形式输出单、双精度实数
 //e, E	  以指数形式输出单、双精度实数
-//g, G	  以% f或% e中较短的输出宽度输出单、双精度实数
+//g, G	  以%f或%e中较短的输出宽度输出单、双精度实数
 //c	      输出单个字符
 //s	      输出字符串
 //p	      输出指针地址
-//lu	  32位无符号整数
-//llu	  64位无符号整数
+//lu	  输出unsigned long类型
+//llu	  输出unsigned long long类型
 
 
-//古老的main主函数的写法
+//古老的main主函数的写法(不是标准写法，不要这样写)
 //void main()
 //{
 //
@@ -49,7 +49,7 @@
 //数据类型
 //char        //字符数据类型
 //short       //短整型
-//int         //整形
+//int         //整型
 //long        //长整形
 //long long   //更长整形
 //float       //单精度浮点数
@@ -58,7 +58,7 @@
 //不同类型的大小
 //int main()
 //{
-//	printf("%d\n",(int)sizeof(char));//因为sizof()的值的类型不是int，使用(int)强制转换成interesting型
+//	printf("%d\n",(int)sizeof(char));//因为sizeof()的值的类型不是int，使用(int)强制转换成int型
 //	printf("%d\n",(int)sizeof(short));
 //	printf("%d\n",(int)sizeof(int));
 //	printf("%d\n",(int)sizeof(long));
@@ -67,7 +67,7 @@
 //	printf("%d\n",(int)sizeof(double));
 //	return 0;
 //}
-//sizeof()函数是求字节数函数
+//sizeof是操作符，用来求类型或变量所占的字节数，不是函数
 
 
 
@@ -83,7 +83,7 @@
 //	return 0;
 //}
 
-//局部变量 - {}内部部定义的变量
+//局部变量 - {}内部定义的变量
 //int main()
 //{
 //	int a = 10;//内部变量
@@ -91,7 +91,7 @@
 //	return 0;
 //}
 //注意
-//在全局和局部变量中定义的多个变量名字不可以相同
+//同一个作用域内定义的多个变量名字不可以相同
 //如果两个变量分别是全局和局部变量，那么可以相同
 //建议不要将全局和局部变量名字定义相同
 //变量命名不能是关键字
@@ -102,7 +102,7 @@
 //2.名字必须是字母、数字、下划线组成
 //不能有特殊字符，同时不能以数字开头。
 //int 2b;//err
-//int_2b;//ok
+//int _2b;//ok
 
 
 //int a = 100;
@@ -179,7 +179,7 @@
 //	int a = 10;
 //	{
 //		int b = 100;
-//		printf("a=%d\n", b);
+//		printf("b=%d\n", b);
 //	}
 //	printf("a=%d\n", a);
 //
@@ -187,11 +187,11 @@
 //}
 
 //2.全局变量
-//全局部变量的作用域是整个工程
+//全局变量的作用域是整个工程
 //注意外部的变量需要声明
 
 //声明来自外部的符号
-//extern int 变量名;
+//extern int a;//声明外部变量a
 
 //int a = 10;
 //
@@ -233,7 +233,7 @@
 //	printf("%d", a);
 // 
 //    const int b = 10;
-//	int acc[b] = { 0 };//err
+//	int arr[b] = { 0 };//err
 // 
 //	return 0;
 //}
@@ -273,7 +273,7 @@
 //字符串
 //由双引号引起来的一串字符称为字符串字面值，或简称字符串
 //字符串的结束是一个\0的转义字符。在计算字符串的长度的时候是\0是结束标志，不算作字符串内容。
-#include<string.h>//strint函数是一个库函数，在vs需要写上头部文件
+#include<string.h>//strlen函数是一个库函数，在vs需要写上头文件
 //int main()
 //{
 //	//arr是array的缩写是一个数组
@@ -285,10 +285,10 @@
 //
 //	//strlen()是一个求字符串长度的函数，string length
 //  //注:空格也会算作字符
-//	int len1 = strlen("abcdef");
-//	int len2 = strlen(arr1);
-//	printf("%d\n", len1);
-//	printf("%d\n", len2);
+//	size_t len1 = strlen("abcdef");
+//	size_t len2 = strlen(arr1);
+//	printf("%zu\n", len1);
+//	printf("%zu\n", len2);
 //	return 0;
 //}
 
@@ -306,14 +306,14 @@
 //	//printf("%s\n", "a\\ndc");
 //	//printf("%s\n", "C:\Windows\Temp\NvidiaLogging");
 //	//printf("%s\n", "C:\Windows\\Temp\\NvidiaLogging");
-//	printf("%c\n", ' \300');
+//	printf("%c\n", '\130');
 //	return 0;
 //}
 
 //C语言中规定的转义字符
 // \?     在书写连续多个问号时使用，防止他们被解析成三字母词
-// \`	  用于表示字符常量`
-// \"	  用于表示一个字符产内部的双引号
+// \'	  用于表示字符常量'
+// \"	  用于表示一个字符串内部的双引号
 // \\	  用于表示一个反斜杠，防止它被解释为一个转义序列符
 // \a	  警告字符，蜂鸣
 // \b	  退格符
@@ -323,7 +323,7 @@
 // \t	  水平制表符
 // \v	  垂直制表符
 // \ddd	  ddd表示1~3个八进制的数字。如：\130 X
-// \xdd	  dd表示2个十六进制数字。如 : \x30 0
+// \xdd	  dd表示十六进制数字。如 : \x30 0
 
 
 
@@ -345,15 +345,15 @@
 //if...else 语句	   一个 if 语句 后可跟一个可选的 else 语句，else 语句在布尔表达式为假时执行。
 //嵌套 if 语句	       您可以在一个 if 或 else if 语句内使用另一个 if 或 else if 语句。
 //switch 语句	       一个 switch 语句允许测试一个变量等于多个值时的情况。
-//嵌套 switch 语句	   您可以在一个 sw*/itch 语句内使用另一个 switch 语句。
+//嵌套 switch 语句	   您可以在一个 switch 语句内使用另一个 switch 语句。
 
 //if语句
 //int main()
 //{
-//	int input = 0;
+//	char input = 0;
 //	printf("你在路上遇到过马路的老奶奶你会扶吗？\n");
 //	printf("扶/不扶(y/n)\n");
-//	scanf("%d",  & input);
+//	scanf(" %c", &input);
 //	if(input == 'y')
 //	{
 //		printf("good boy");
@@ -422,26 +422,26 @@
 //int main()
 //{
 //	int a[9] = {1,2,3,4,5,6,7,8,9};//括号里可以不写元素数量
-//	int a[] = {1,2,3,4,5,6,7,8,9};//这两种写法都一样
-//	char  b[5] = { '壹','贰','叁','肆','伍' };
+//	int a2[] = {1,2,3,4,5,6,7,8,9};//不写元素数量，编译器根据初始化内容确定大小
+//	char b[5] = { 'a','b','c','d','e' };
 //	double c[5] = { 1.11,2.22,3.33,4.44,5.55 };
 //	return 0;
 //}
 
-//数值的下标
+//数组的下标
 //数组里面的元素都是有下标的，下标是从0开始的。
 //数组可以通过下标来访问的
 //例：int a[9] = { 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 }
 //    下标         0   1   2   3   4   5   6   7   8
 
-//用while循环输出数组里所有的与元素
+//用while循环输出数组里所有的元素
 //int main()
 //{
 //	int a[9] = {1,2,3,4,5,6,7,8,9};
 //	int i = 0;
-//	while (i < 5)
+//	while (i < 9)
 //	{
-//		printf("%s\n", b[i]);
+//		printf("%d\n", a[i]);
 //		i = i + 1;
 //	}
 //	return 0;
@@ -498,16 +498,16 @@
 //int main()
 //{
 //	int a = 10;
-//	char b = "song";
+//	char b = 's';
 //	int arr[10] = { 0 };
-//	printf("%d\n", sizeof(int));
-//	printf("%d\n", sizeof(a));
-//	printf("%d\n", sizeof a);//因为sizof是一个操作符不是函数，所以括号可以省略
-//	printf("%d\n", sizeof (char));
-//	printf("%d\n", sizeof (b));
-//	printf("%d\n", sizeof b);
-//	printf("%d\n", sizeof(arr));
-//	printf("%d\n", sizeof(arr) / sizeof(arr[0]));
+//	printf("%zu\n", sizeof(int));
+//	printf("%zu\n", sizeof(a));
+//	printf("%zu\n", sizeof a);//因为sizeof是一个操作符不是函数，所以括号可以省略
+//	printf("%zu\n", sizeof (char));
+//	printf("%zu\n", sizeof (b));
+//	printf("%zu\n", sizeof b);
+//	printf("%zu\n", sizeof(arr));
+//	printf("%zu\n", sizeof(arr) / sizeof(arr[0]));
 //	return 0;
 //}
 
@@ -519,14 +519,16 @@
 //	int b = a++;//后置++，先使用，后++
 //	// b = a ; a = a + 1
 //
-//	int b = ++a;//前置+，先++，后使用
+//	a = 10;
+//	b = ++a;//前置++，先++，后使用
 //	// a = a + 1 ; b = a
-//	
-//	int a = 10;
-//	int b = a--;//后置--，先使用，后--
+//
+//	a = 10;
+//	b = a--;//后置--，先使用，后--
 //	// b = a ; a = a - 1
 //
-//	int b = --a;//后置++，先--，后使用
+//	a = 10;
+//	b = --a;//前置--，先--，后使用
 //	// a = a - 1 ; b = a
 //	return 0;
 //}
@@ -534,10 +536,10 @@
 //(类型)强制转类型
 //int main()
 //{
-//	int a = 3.14;
-//	int a = (int)3.14;
+//	int a = 3.14;//隐式转换，小数部分被截断，a是3
+//	a = (int)3.14;//强制类型转换
 //	//字面浮点数，编译器默认为double类型
-//	printf("%d\n", a)
+//	printf("%d\n", a);
 //	return 0;
 //}
 
@@ -552,7 +554,7 @@
 
 //int main()
 //{
-//	int a, b = 0;
+//	int a = 0, b = 0;
 //	printf("请输入两个非负数(零也包含):");
 //	scanf("%d%d", &a, &b);	
 //	if (a && b)	
@@ -568,7 +570,7 @@
 
 //int main()
 //{
-//	int a, b = 0;
+//	int a = 0, b = 0;
 //	printf("请输入一个负数(零也可以)和一个非负数:");
 //	scanf("%d%d", &a, &b);
 //	if (a || b)
@@ -589,7 +591,7 @@
 
 //int main()
 //{
-//	int a, b, c = 0;
+//	int a = 0, b = 0, c = 0;
 //	printf("请输入两个数比较大小:");
 //	scanf("%d%d", &a, &b);
 //	c = a > b ? a : b;
@@ -620,15 +622,15 @@
 
 
 //关键字 typedef
-//ypedef顾名思义是类型定义，这里应该理解为类型重命名。
+//typedef顾名思义是类型定义，这里应该理解为类型重命名。
 //比如：
-//将unsigned int重命名为uint32,所以uint32也是一个类型名
+//将unsigned int重命名为uint_32,所以uint_32也是一个类型名
 //typedef unsigned int uint_32;
 //int main()
 //{
 //	//观察num1和num2,这两个变量的类型是一样的
-//	unsigned int num1 0;
-//	uint_32 num2 0;
+//	unsigned int num1 = 0;
+//	uint_32 num2 = 0;
 //	return 0;
 //}
 
@@ -637,7 +639,7 @@
 //在C语言中：
 //static, 是用来修饰变量和函数的
 //1.修饰局部变量 - 称为静态局部变量
-//示列
+//示例
 //void test() //不需要返回，写void
 //{
 //	static int a = 1;
@@ -661,7 +663,7 @@
 
 //2.修饰全局变量 - 称为静态全局变量
 //在定义外部全局变量的的时候，注意static修饰全局变量的时候，这个全局变量的外部链接属性，就变成了内部链接属性。
-//其他源文件(.C)就不能再使用到这个全局变量了。
+//其他源文件(.c)就不能再使用到这个全局变量了。
 
 //3.修饰函数称为静态函数
 //一个函数本来是具有外部链接属性的，
@@ -682,7 +684,7 @@
 
 //define定义宏
 //#define ADD(x,y)((x)+(y))
-//宏的格式:#define "宏名" (宏参数) (宏体)
+//宏的格式:#define 宏名(宏参数) 宏体
 //int main()
 //{
 //	int sum = ADD(2, 3);
@@ -729,10 +731,10 @@
 //64位平台下地址是64个bit位（即8个字节）
 //int main()
 //{
-//	printf("%d\n", sizeof(char*));
-//	printf("%d\n", sizeof(short*));
-//	printf("%d\n", sizeof(int*));
-//	printf("%d\n", sizeof(double*));
+//	printf("%zu\n", sizeof(char*));
+//	printf("%zu\n", sizeof(short*));
+//	printf("%zu\n", sizeof(int*));
+//	printf("%zu\n", sizeof(double*));
 //	return 0;
 //}
 

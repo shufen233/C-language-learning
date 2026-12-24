@@ -4,7 +4,7 @@
 //比如描述学生，学生包含：名字 + 年龄 + 性别 + 学号这几项信息。
 //这里只能使用结构体来描述了。
 //例如：
-//#include <stdio.h>
+#include <stdio.h>
 //struct stu
 //{
 //	char name[20];//名字

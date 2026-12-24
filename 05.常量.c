@@ -1,4 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
 //常量
 //1.字面常量
 //int main()
@@ -18,7 +19,7 @@
 //	printf("%d", a);
 // 
 //    const int b = 10;
-//	int acc[b] = { 0 };//err
+//	int arr[b] = { 0 };//err
 // 
 //	return 0;
 //}

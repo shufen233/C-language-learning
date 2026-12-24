@@ -33,9 +33,9 @@
 //64位平台下地址是64个bit位（即8个字节）
 //int main()
 //{
-//	printf("%d\n", sizeof(char*));
-//	printf("%d\n", sizeof(short*));
-//	printf("%d\n", sizeof(int*));
-//	printf("%d\n", sizeof(double*));
+//	printf("%zu\n", sizeof(char*));
+//	printf("%zu\n", sizeof(short*));
+//	printf("%zu\n", sizeof(int*));
+//	printf("%zu\n", sizeof(double*));
 //	return 0;
 //}
