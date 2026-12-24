@@ -1,6 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
-// #define¶¨Òå³£Á¿ºÍºê
-//define¶¨Òå±êÊ¶·û³£Á¿
+// #defineå®šä¹‰å¸¸é‡å’Œå®
+//defineå®šä¹‰æ ‡è¯†ç¬¦å¸¸é‡
 //#define NUM 1000
 //int main()
 //{
@@ -8,9 +8,9 @@
 //	return 0;
 //}
 
-//define¶¨Òåºê
+//defineå®šä¹‰å®
 //#define ADD(x,y)((x)+(y))
-//ºêµÄ¸ñÊ½:#define "ºêÃû" (ºê²ÎÊı) (ºêÌå)
+//å®çš„æ ¼å¼:#define "å®å" (å®å‚æ•°) (å®ä½“)
 //int main()
 //{
 //	int sum = ADD(2, 3);

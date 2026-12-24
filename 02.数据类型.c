@@ -1,17 +1,17 @@
 #define _CRT_SECURE_NO_WARNINGS
-//Êı¾İÀàĞÍ
-//char        //×Ö·ûÊı¾İÀàĞÍ
-//short       //¶ÌÕûĞÍ
-//int         //ÕûĞÎ
-//long        //³¤ÕûĞÎ
-//long long   //¸ü³¤ÕûĞÎ
-//float       //µ¥¾«¶È¸¡µãÊı
-//double      //Ë«¾«¶È¸¡µãĞÍ
+//æ•°æ®ç±»å‹
+//char        //å­—ç¬¦æ•°æ®ç±»å‹
+//short       //çŸ­æ•´å‹
+//int         //æ•´å½¢
+//long        //é•¿æ•´å½¢
+//long long   //æ›´é•¿æ•´å½¢
+//float       //å•ç²¾åº¦æµ®ç‚¹æ•°
+//double      //åŒç²¾åº¦æµ®ç‚¹å‹
 
-//²»Í¬ÀàĞÍµÄ´óĞ¡
+//ä¸åŒç±»å‹çš„å¤§å°
 //int main()
 //{
-//	printf("%d\n",(int)sizeof(char));//ÒòÎªsizof()µÄÖµµÄÀàĞÍ²»ÊÇint£¬Ê¹ÓÃ(int)Ç¿ÖÆ×ª»»³ÉinterestingĞÍ
+//	printf("%d\n",(int)sizeof(char));//å› ä¸ºsizof()çš„å€¼çš„ç±»å‹ä¸æ˜¯intï¼Œä½¿ç”¨(int)å¼ºåˆ¶è½¬æ¢æˆinterestingå‹
 //	printf("%d\n",(int)sizeof(short));
 //	printf("%d\n",(int)sizeof(int));
 //	printf("%d\n",(int)sizeof(long));
@@ -20,4 +20,4 @@
 //	printf("%d\n",(int)sizeof(double));
 //	return 0;
 //}
-//sizeof()º¯ÊıÊÇÇó×Ö½ÚÊıº¯Êı
+//sizeof()å‡½æ•°æ˜¯æ±‚å­—èŠ‚æ•°å‡½æ•°
